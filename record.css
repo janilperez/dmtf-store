@@ -435,3 +435,34 @@ body {
 .flip-btn:hover .spin-icon {
   filter: var(--btn-hover-filter);
 }
+
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+  .player-wrapper {
+    flex-direction: column;
+    gap: 3rem;
+    padding: 6rem 1.5rem 3rem;
+  }
+
+  .album-cover,
+  .turntable {
+    width: 85vw;
+    max-width: 380px;
+  }
+
+  .tonearm-holder {
+    right: -8%;
+    top: 5%;
+  }
+
+  .music-notes {
+    right: -20%;
+    top: -8%;
+  }
+
+  .player-buttons {
+    margin-top: 2rem;
+  }
+
+}
