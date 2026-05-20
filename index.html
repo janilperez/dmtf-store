@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTMF Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+  </head>
+
+  <body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+          <img src="images/main/logo.svg" alt="DTMF Logo">
+        </div>
+        <nav class="nav-icons">
+          <img src="images/main/search-icon.svg" alt="Search">
+          <label for="cart-toggle">
+            <img src="images/main/cart-icon.svg" alt="Cart" class="icon cart-icon">
+          </label>
+        </nav>
+      </header>
+
+    <!-- CART PANEL SLIDE IN -->
+    <input type="checkbox" id="cart-toggle" hidden>
+
+    <!-- CART PANEL CLOSE -->
+    <label for="cart-toggle" class="cart-overlay"></label>
+
+   <div class="cart-panel">
+  <div class="cart-header">
+    <h3>YOUR CART</h3>
+    <label for="cart-toggle" class="close-btn">✕</label>
+  </div>
+
+  <div class="cart-items">
+    <!-- Empty state -->
+    <div class="cart-empty" hidden>
+      <p>Oops! Still empty.</p>
+      <p>Dale, continue shopping.</p>
+    </div>
+
+    <!-- Hidden row template (cloned by JS) -->
+    <div class="cart-row template" hidden>
+      <img src="" alt="" class="cart-image">
+      <div class="info">
+        <div class="title"></div>
+        <div class="size-label"></div>
+        <div class="qty-row">
+          <div class="qty">
+            <button class="btn-minus" aria-label="Decrease quantity">−</button>
+            <span class="qty-num" aria-live="polite">1</span>
+            <button class="btn-plus" aria-label="Increase quantity">＋</button>
+          </div>
+          <button class="btn-remove" title="Remove">
+            <img src="images/trash-icon.svg" alt="Remove" class="trash-icon">
+          </button>
+          <div class="line-price">$0.00 AUD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-footer">
+    <div class="subtotal-row">
+      <span>SUBTOTAL</span>
+      <span class="subtotal-amount">$0.00 AUD</span>
+    </div>
+    <button class="btn-checkout">CHECKOUT</button>
+  </div>
+</div>
+
+    <!-- HERO IMAGE -->
+    <div class="hero">
+      <div class="hero-media">
+        <img src="images/main/banner.svg" alt="Hero Background">
+        <a class="hero-cta" href="record.html">LISTEN NOW</a>
+      </div>
+      <div class="hero-text">DeBi TiRAR MÁS FoTOS - FROM THE ISLAND TO THE WORLD.</div>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="shop">
+      <h2>SHOP TOUR COLLECTION</h2>
+      <div class="product-grid">
+        
+        <!-- ITEM 1 -->
+        <div class="product">
+          <img src="images/main/concho-blue.png" alt="Concho Blue T-Shirt">
+          <div class="product-info">
+            <div class="product-details">
+              <h3>CONCHO BLUE T-SHIRT</h3>
+              <p class="price">$60.00 AUD</p>
+            </div>
+          </div>
+          <div class="size-options">
+            <button class="size-btn">XS</button>
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="product">
+          <img src="images/main/concho-black.png" alt="Concho Black T-Shirt">
+          <div class="product-info">
+            <div class="product-details">
+              <h3>CONCHO BLACK T-SHIRT</h3>
+              <p class="price">$60.00 AUD</p>
+            </div>
+          </div>
+          <div class="size-options">
+            <button class="size-btn">XS</button>
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="product">
+          <img src="images/main/concho-white.png" alt="Concho White T-Shirt">
+          <div class="product-info">
+            <div class="product-details">
+              <h3>CONCHO WHITE T-SHIRT</h3>
+              <p class="price">$60.00 AUD</p>
+            </div>
+          </div>
+          <div class="size-options">
+            <button class="size-btn">XS</button>
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="product">
+          <img src="images/main/concho-boxer.png" alt="Concho Boxer T-Shirt">
+          <div class="product-info">
+            <div class="product-details">
+              <h3>CONCHO BOXER T-SHIRT</h3>
+              <p class="price">$75.00 AUD</p>
+            </div>
+          </div>
+          <div class="size-options">
+                  <button class="size-btn">XS</button>
+                  <button class="size-btn">S</button>
+                  <button class="size-btn">M</button>
+                  <button class="size-btn">L</button>
+                  <button class="size-btn">XL</button>
+            </div>
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="product">
+          <img src="images/main/concho-green.png" alt="Concho Platano T-Shirt">
+          <div class="product-info">
+            <div class="product-details">
+              <h3>CONCHO PLÁTANO T-SHIRT</h3>
+              <p class="price">$75.00 AUD</p>
+            </div>
+          </div>
+          <div class="size-options">
+            <button class="size-btn">XS</button>
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <!-- ITEM 6 -->
+        <div class="product">
+          <img src="images/main/concho-puerto-rico.png" alt="Concho Puerto Rico T-Shirt">
+          <div class="product-info">
+              <div class="product-details">
+                <h3>CONCHO PUERTO RICO T-SHIRT</h3>
+                <p class="price">$75.00 AUD</p>
+              </div>
+          </div>
+          <div class="size-options">
+                  <button class="size-btn">XS</button>
+                  <button class="size-btn">S</button>
+                  <button class="size-btn">M</button>
+                  <button class="size-btn">L</button>
+                  <button class="size-btn">XL</button>
+            </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <h3>BAD BUNNY</h3>
+        <p>DeBi TiRAR MÁS FoTOS</p>
+        <div class="social-icons">
+          <img src="images/main/facebook-logo.png" alt="Facebook">
+          <img src="images/main/instagram-logo.png" alt="Instagram">
+          <img src="images/main/spotify-logo.png" alt="Spotify">
+          <img src="images/main/twitter-logo.png" alt="Twitter">
+          <img src="images/main/youtube-logo.png" alt="YouTube">
+          <img src="images/main/apple-logo.png" alt="Apple">
+          <img src="images/main/tiktok-logo.png" alt="TikTok">
+        </div>
+        <p class="footer-note">© 2025 Bad Bunny Official Store</p>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="index.js"></script>
+    
+  </body>
+</html>

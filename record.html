@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Record Player</title>
+  <link rel="stylesheet" href="record.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="back-btn" href="index.html" aria-label="Back to store">←</a>
+  <div class="player-wrapper">
+
+    <!-- Album Cover -->
+    <div class="album-wrapper">
+
+      <div class="music-notes">
+        <span>♪</span>
+        <span>♫</span>
+        <span>♪</span>
+        <span>♩</span>
+        <span>♪</span>
+        <span>♫</span>
+      </div>
+
+      <div class="album-cover">
+        <div class="album-cover-inner">
+          <div class="album-face album-front">
+            <img src="images/record/album-front.jpg" alt="Album front cover" />
+          </div>
+          <div class="album-face album-back">
+              <div class="album-copy">
+                <p>The 'Debí Tirar Más Fotos' vinyl was previously only available on Bad Bunny’s website and sold out within days.</p>
+                <p>Now, you can experience it digitally through our interactive record player, complete with a two-sided disc.</p>
+                <p>Press play to explore a curated mix of the album’s best tracks.</p>
+              </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Turntable -->
+    <div class="turntable">
+
+      <!-- Wrapper handles spinning -->
+      <div class="record-wrapper">
+
+        <!-- The Record - handles flipping -->
+        <div class="record">
+
+          <!-- FRONT SIDE (A) -->
+          <div class="record-face record-front">
+            <div class="record-label">
+              <img id="recordLabelFront" src="images/record/side-a.jpg" />
+            </div>
+          </div>
+
+          <!-- BACK SIDE (B) -->
+          <div class="record-face record-back">
+            <div class="record-label">
+              <img id="recordLabelBack" src="images/record/side-b.jpg" />
+            </div>
+          </div>
+
+          <div class="spindle-hole"></div>
+        </div>
+      </div>
+
+      <!-- Tonearm -->
+      <div class="tonearm-holder">
+        <img class="tonearm-bg" src="images/record/tonearm-bg.png" alt="Tonearm BG" />
+        <div class="tonearm resting">
+          <img class="needle" src="images/record/vinyl-needle.png" alt="Needle" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="player-buttons">
+    <button id="playPauseBtn" class="play-btn">
+      <span class="icon icon-play"></span>
+    </button>
+
+    <button id="flipBtn" class="flip-btn">
+  <svg class="spin-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75.3 74.9">
+    <path fill="currentColor" d="M39.92,0C25.94,0,14.46,10.52,13.15,23.9H3.8l13.2,13.19,13.2-13.19h-9c1.28-8.95,9.17-15.87,18.71-15.87,10.44,0,18.93,8.26,18.93,18.42,0,1.5-.22,2.95-.57,4.35l6.3,6.3c1.47-3.26,2.31-6.85,2.31-10.64,0-14.59-12.1-26.45-26.97-26.45Z"/>
+    <path fill="currentColor" d="M37.65,37.65C16.86,37.65,0,45.99,0,56.27s16.86,18.62,37.65,18.62,37.65-8.34,37.65-18.62-16.86-18.62-37.65-18.62ZM37.65,60.89c-5.16,0-9.34-2.07-9.34-4.62s4.18-4.62,9.34-4.62,9.34,2.07,9.34,4.62-4.18,4.62-9.34,4.62Z"/>
+  </svg>
+</button>
+  </div>
+
+  <audio id="audio"></audio>
+  <script src="record.js"></script>
+</body>
+</html>
+

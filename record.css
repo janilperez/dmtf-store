@@ -1,0 +1,437 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8ee;
+  font-family: system-ui, sans-serif;
+}
+
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  border: 3px solid #50651d;
+  color: #50651d;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 10;
+}
+
+.back-btn:hover {
+  background-color: #50651d;
+  color: #f8f8ee;
+  border-color: #50651d;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+}
+
+.back-btn:focus-visible {
+  outline: 3px solid #50651d;
+  outline-offset: 3px;
+}
+
+.player-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5vw;
+  padding: 3rem 5vw;
+}
+
+/* ALBUM --------------------------------------------------------------- */
+
+.album-wrapper {
+  position: relative;
+}
+
+.album-cover {
+  width: min(30vw, 460px);
+  max-width: 460px;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+}
+
+.album-cover-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 2s ease;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15);
+}
+
+.album-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.album-face img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.album-face.album-back {
+  background: #4191c0;
+  color: #f8f6ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.album-copy {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.album-face.album-back {
+  transform: rotateY(180deg);
+}
+
+.album-cover.back .album-cover-inner {
+  transform: rotateY(180deg);
+}
+
+.album-cover:hover .album-cover-inner {
+  transform: rotateY(180deg);
+}
+
+/* MUSIC NOTES ------------------------------------------------------- */
+
+.music-notes {
+  position: absolute;
+  right: -40%;
+  top: -10%;
+  width: 80px;
+  height: 140px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.music-notes span {
+  position: absolute;
+  bottom: 0;
+  font-size: 22px;
+  opacity: 0; 
+  animation: noteFloat 3.6s ease-in-out infinite;
+  animation-play-state: paused; 
+}
+
+/* Enable notes animation once JS adds the class */
+.album-wrapper.notes-on .music-notes {
+  opacity: 1;
+}
+
+.album-wrapper.notes-on .music-notes span {
+  animation-play-state: running;
+}
+
+.music-notes span:nth-child(1) {
+  left: 0;
+  animation-delay: 0.2s;
+}
+.music-notes span:nth-child(2) {
+  left: 26px;
+  animation-delay: 1s;
+}
+.music-notes span:nth-child(3) {
+  left: 52px;
+  animation-delay: 1.8s;
+}
+.music-notes span:nth-child(4) {
+  left: 10px;
+  animation-delay: 2.4s;
+}
+.music-notes span:nth-child(5) {
+  left: 36px;
+  animation-delay: 3.1s;
+}
+.music-notes span:nth-child(6) {
+  left: 62px;
+  animation-delay: 3.8s;
+}
+
+@keyframes noteFloat {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110px) translateX(-14px) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+/* TURNTABLE ----------------------------------------------------------- */
+
+.turntable {
+  position: relative;
+  width: min(32vw, 480px);
+  max-width: 480px;
+  aspect-ratio: 1/1;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* SPINNING WRAPPER ---------------------------------------------------- */
+
+.record-wrapper {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+@keyframes spin {
+  from { transform: rotateZ(0deg); }
+  to   { transform: rotateZ(360deg); }
+}
+
+/* RECORD (FLIPS) ------------------------------------------------------ */
+
+.record {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.12), transparent 45%),
+    repeating-radial-gradient(circle, #111 0 3px, #181818 3px 6px);
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 2s ease;
+}
+
+.record { backface-visibility: visible; }
+
+.record.is-back { transform: rotateY(180deg); }
+.record.flipping { transition: transform 2s ease; }
+
+.record-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+}
+
+.record-front { transform: rotateY(0deg); }
+.record-back  { transform: rotateY(180deg); }
+
+/* LABEL --------------------------------------------------------------- */
+
+.record-label {
+  width: 45%;
+  height: 45%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.record-label img {
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+}
+
+/* HOLE --------------------------------------------------------------- */
+
+.spindle-hole {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #0c5d8c;
+  background: white;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+/* TONEARM ------------------------------------------------------------- */
+
+.tonearm-holder {
+  position: absolute;
+  right: -15%;
+  top: 8%;
+  width: 13%;
+  pointer-events: none;
+}
+
+.tonearm-bg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%) scale(1.4);
+  width: 100%;
+  height: auto;
+  z-index: 1; /* behind the arm */
+  pointer-events: none;
+}
+
+.tonearm {
+  position: absolute;
+  left: 50%;
+  top: 2%;
+  width: 100%;
+  transform: translateX(-50%) rotate(var(--tonearm-angle, -18deg));
+  transform-origin: 50% 9%;
+  transition: transform 0.8s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tonearm.resting {
+  --tonearm-angle: 0deg;
+}
+
+.needle {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* BUTTONS -------------------------------------------------------------- */
+
+.player-buttons {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.play-btn {
+  border: none;
+  border-radius: 50%;
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #50651d;
+  color: #f8f8ee;
+  cursor: pointer;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.flip-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: #50651d;
+  color: #f8f8ee;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.spin-icon {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+
+/* ICON -------------------------------------------------------------- */
+
+.icon {
+  width: 24px;
+  height: 24px;
+  position: relative;
+}
+
+.icon-play::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  border-style: solid;
+  border-width: 9px 0 9px 14px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.icon-pause::before,
+.icon-pause::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 6px;
+  height: 18px;
+  background: currentColor;
+}
+
+.icon-pause::before { left: 4px; }
+.icon-pause::after  { right: 4px; }
+
+.play-btn:hover,
+.flip-btn:hover {
+  background: #f8f8ee;
+  color: #617948;
+  filter: var(--btn-hover-filter);
+}
+
+.flip-btn:hover .spin-icon {
+  filter: var(--btn-hover-filter);
+}
